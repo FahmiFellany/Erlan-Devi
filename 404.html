@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Membuka Undangan Erlan &amp; Devi...</title>
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var match = path.match(/^(.*)\/to=([^/?#]+)\/?$/i);
+      if (match) {
+        var base = match[1] || '';
+        var guest = match[2];
+        window.location.replace(base + '/?to=' + guest);
+      } else {
+        window.location.replace('./');
+      }
+    })();
+  </script>
+</head>
+<body style="background:#0c261d;color:#f4e3b8;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
+  <p>Membuka Undangan Pernikahan Erlan &amp; Devi...</p>
+</body>
+</html>
