@@ -13,6 +13,10 @@ export class CoverAudioController {
   }
 
   init() {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
     this.coverView.render({
       coupleNames: this.weddingData.couple.shortNames,
       shortDate: this.weddingData.event.shortDate,
@@ -30,13 +34,27 @@ export class CoverAudioController {
       this.chromeView.spawnPetals();
       this.scrollService.observeReveals();
 
-      requestAnimationFrame(() => {
-        this.scrollService.scrollToElement('#wilujeng-sumping', 16);
-      });
+      this.#scrollToWilujengSumping();
     });
 
     this.chromeView.bindMusicToggle(() => {
       this.audioModel.toggle();
+    });
+  }
+
+  #scrollToWilujengSumping() {
+    const performScroll = () => {
+      const target = document.getElementById('wilujeng-sumping');
+      if (target) {
+        this.scrollService.scrollToElement('#wilujeng-sumping', 16);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    requestAnimationFrame(() => {
+      performScroll();
+      setTimeout(performScroll, 120);
     });
   }
 }

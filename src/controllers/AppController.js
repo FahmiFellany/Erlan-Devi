@@ -13,7 +13,7 @@ import { GiftFooterView } from '../views/GiftFooterView.js?v=3';
 import { ChromeView } from '../views/ChromeView.js?v=3';
 import { ClipboardService } from '../utils/ClipboardService.js';
 import { ScrollService } from '../utils/ScrollService.js?v=8';
-import { CoverAudioController } from './CoverAudioController.js?v=8';
+import { CoverAudioController } from './CoverAudioController.js?v=9';
 import { CountdownController } from './CountdownController.js';
 import { GalleryController } from './GalleryController.js';
 import { RsvpController } from './RsvpController.js?v=4';
