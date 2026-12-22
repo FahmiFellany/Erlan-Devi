@@ -1,14 +1,14 @@
 import { WEDDING_DATA } from '../config/weddingData.js?v=3';
 import { GuestModel } from '../models/GuestModel.js?v=3';
 import { CountdownModel } from '../models/CountdownModel.js?v=3';
-import { WishModel } from '../models/WishModel.js?v=3';
+import { WishModel } from '../models/WishModel.js?v=4';
 import { GalleryModel } from '../models/GalleryModel.js?v=3';
 import { AudioModel } from '../models/AudioModel.js?v=3';
 import { CoverView } from '../views/CoverView.js?v=3';
 import { HeroCoupleView } from '../views/HeroCoupleView.js?v=3';
 import { EventView } from '../views/EventView.js?v=3';
 import { GalleryView } from '../views/GalleryView.js?v=3';
-import { RsvpView } from '../views/RsvpView.js?v=3';
+import { RsvpView } from '../views/RsvpView.js?v=4';
 import { GiftFooterView } from '../views/GiftFooterView.js?v=3';
 import { ChromeView } from '../views/ChromeView.js?v=3';
 import { ClipboardService } from '../utils/ClipboardService.js';
@@ -16,7 +16,7 @@ import { ScrollService } from '../utils/ScrollService.js';
 import { CoverAudioController } from './CoverAudioController.js';
 import { CountdownController } from './CountdownController.js';
 import { GalleryController } from './GalleryController.js';
-import { RsvpController } from './RsvpController.js';
+import { RsvpController } from './RsvpController.js?v=4';
 import { ShareController } from './ShareController.js';
 
 /**

@@ -54,11 +54,12 @@ export class RsvpView extends BaseView {
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             <form id="rsvp-form" class="lg:col-span-5 rounded-3xl bg-ivory-50 border border-goldSunda-500/35 p-6 sm:p-7 shadow-[0_14px_38px_-16px_rgba(12,38,29,0.18)] space-y-4" data-reveal="fade-left">
+              <input id="rsvp-website" name="website" type="text" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;" />
               <div>
                 <label for="rsvp-name" class="block text-xs font-semibold uppercase tracking-wider text-emeraldRoyal-900 mb-1.5">
                   Nama Lengkap <span class="text-red-600">*</span>
                 </label>
-                <input id="rsvp-name" name="name" type="text" required maxlength="60" placeholder="Masukkan nama Anda" class="w-full rounded-xl border border-goldSunda-500/35 bg-white px-4 py-2.5 text-sm text-emeraldRoyal-950 focus:outline-none focus:ring-2 focus:ring-goldSunda-400 focus:border-goldSunda-500 transition" />
+                <input id="rsvp-name" name="name" type="text" required maxlength="50" placeholder="Masukkan nama Anda" class="w-full rounded-xl border border-goldSunda-500/35 bg-white px-4 py-2.5 text-sm text-emeraldRoyal-950 focus:outline-none focus:ring-2 focus:ring-goldSunda-400 focus:border-goldSunda-500 transition" />
               </div>
 
               <div>
@@ -97,7 +98,7 @@ export class RsvpView extends BaseView {
                   <label for="rsvp-message" class="block text-xs font-semibold uppercase tracking-wider text-emeraldRoyal-900">
                     Ucapan &amp; Doa Restu <span class="text-red-600">*</span>
                   </label>
-                  <span id="char-count" class="text-[11px] text-[#6d7972]">0/300</span>
+                  <span id="char-count" class="text-[11px] text-[#6d7972]">Sisa 300 karakter</span>
                 </div>
                 <textarea id="rsvp-message" name="message" rows="4" required maxlength="300" placeholder="Tuliskan ucapan selamat dan doa terbaik untuk Erlan &amp; Devi..." class="w-full rounded-xl border border-goldSunda-500/35 bg-white px-4 py-2.5 text-sm text-emeraldRoyal-950 focus:outline-none focus:ring-2 focus:ring-goldSunda-400 transition resize-none"></textarea>
               </div>
@@ -126,7 +127,7 @@ export class RsvpView extends BaseView {
   prefillGuestName(name) {
     const input = this.$('#rsvp-name');
     if (name && input && !input.value) {
-      input.value = name;
+      input.value = name.slice(0, 50);
     }
   }
 
@@ -138,7 +139,10 @@ export class RsvpView extends BaseView {
     const guestSelect = this.$('#rsvp-guests');
 
     msgInput?.addEventListener('input', () => {
-      if (charCount) charCount.textContent = `${msgInput.value.length}/300`;
+      if (charCount) {
+        const remaining = Math.max(0, 300 - msgInput.value.length);
+        charCount.textContent = `Sisa ${remaining} karakter`;
+      }
     });
 
     this.$$('input[name="attendance"]').forEach((radio) => {
@@ -156,8 +160,9 @@ export class RsvpView extends BaseView {
         this.$('input[name="attendance"]:checked')?.value || 'Hadir';
       const guests = guestSelect?.value || 1;
       const message = msgInput?.value || '';
+      const honeypot = this.$('#rsvp-website')?.value || '';
 
-      onSubmit({ name, attendance, guests, message });
+      onSubmit({ name, attendance, guests, message, honeypot });
     });
   }
 
@@ -165,7 +170,7 @@ export class RsvpView extends BaseView {
     const msgInput = this.$('#rsvp-message');
     const charCount = this.$('#char-count');
     if (msgInput) msgInput.value = '';
-    if (charCount) charCount.textContent = '0/300';
+    if (charCount) charCount.textContent = 'Sisa 300 karakter';
   }
 
   renderWishes({ wishes, stats }) {

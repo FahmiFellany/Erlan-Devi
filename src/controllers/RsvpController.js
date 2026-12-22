@@ -26,7 +26,9 @@ export class RsvpController {
   #handleSubmit(payload) {
     const result = this.wishModel.addWish(payload);
     if (!result.ok) {
-      this.chromeView.showToast(result.error);
+      if (!result.silent) {
+        this.chromeView.showToast(result.error);
+      }
       return;
     }
     this.rsvpView.resetMessageInput();
