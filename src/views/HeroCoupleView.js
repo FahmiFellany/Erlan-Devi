@@ -58,7 +58,7 @@ export class HeroCoupleView extends BaseView {
           <div class="absolute inset-0 bg-gradient-to-b from-emeraldRoyal-950/90 via-emeraldRoyal-900/78 to-emeraldRoyal-950"></div>
         </div>
 
-        <div class="relative z-10 flex flex-col items-center" data-reveal="fade-down">
+        <div id="wilujeng-sumping" class="relative z-10 flex flex-col items-center scroll-mt-4" data-reveal="fade-down">
           <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-goldSunda-400/35 bg-emeraldRoyal-950/45 text-goldSunda-200 text-[11px] tracking-[0.26em] uppercase">
             <span>Wilujeng Sumping</span>
           </span>

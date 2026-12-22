@@ -29,6 +29,10 @@ export class CoverAudioController {
       this.audioModel.play();
       this.chromeView.spawnPetals();
       this.scrollService.observeReveals();
+
+      requestAnimationFrame(() => {
+        this.scrollService.scrollToElement('#wilujeng-sumping', 16);
+      });
     });
 
     this.chromeView.bindMusicToggle(() => {

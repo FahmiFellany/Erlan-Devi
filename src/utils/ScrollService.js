@@ -15,6 +15,25 @@ export class ScrollService {
     this.#onScroll();
   }
 
+  scrollToElement(selector, topOffset = 16) {
+    const target = document.querySelector(selector);
+    if (!target) return;
+
+    // Hitung posisi layout asli tanpa terpengaruh transform animasi data-reveal
+    let top = 0;
+    let node = target;
+    while (node) {
+      top += node.offsetTop || 0;
+      node = node.offsetParent;
+    }
+
+    const destination = Math.max(0, top - topOffset);
+    window.scrollTo({
+      top: destination,
+      behavior: 'smooth',
+    });
+  }
+
   observeReveals() {
     const elements = document.querySelectorAll('[data-reveal]');
     if (!('IntersectionObserver' in window)) {
