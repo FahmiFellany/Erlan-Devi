@@ -1,40 +1,68 @@
 # Undangan Pernikahan Digital Adat Sunda — Erlan & Devi
 
-Website undangan pernikahan digital bertema **Adat Sunda (Tatar Pasundan)** yang elegan, responsif (*mobile-first*), dan dilengkapi animasi scroll yang halus menggunakan **HTML5, Tailwind CSS, dan JavaScript**.
+Website undangan pernikahan digital bertema **Adat Sunda (Tatar Pasundan)** yang elegan, responsif (*mobile-first*), dan dibangun dengan arsitektur **OOP MVC (ES6 Modules)** menggunakan **HTML5, Tailwind CSS, dan JavaScript murni** tanpa *build step*.
 
-## Fitur Utama
+## Arsitektur OOP MVC
 
-1. **Cover Pembuka & Nama Tamu Dinamis**
-   - Otomatis membaca nama tamu dari parameter URL:
-     - `?to=Nama+Tamu` (disarankan untuk GitHub Pages, contoh: `https://fahmifellany.github.io/Erlan-Devi/?to=Bapak+Ahmad+%26+Keluarga`)
-     - `#to=NamaTamu`
-     - `/to=NamaTamu`
-   - Tombol **Buka Undangan** membuka tirai cover dengan animasi halus sekaligus memutar alunan musik latar **Kacapi Suling Sunda** secara otomatis.
-2. **Profil Mempelai**
-   - **Erlan Pernama Putra** & **Devi Niera Mulyani** dalam bingkai lengkung khas Sunda.
-3. **Hitung Mundur (Countdown Timer)**
-   - Menghitung mundur secara *real-time* menuju **Minggu, 10 Januari 2029, pukul 08.00 WIB** dilengkapi tombol **Simpan ke Google Calendar**.
-4. **Jadwal Akad & Resepsi + Google Maps**
-   - Detail **Akad Nikah** (08.00–10.00 WIB) & **Resepsi** (11.00–15.00 WIB) pada **Minggu, 10 Januari 2029**.
-   - Peta interaktif & tombol **Buka Google Maps** langsung ke: *Jalan Sindanglaya RT 02 RW 10 No. 21, Kelurahan Pasir Impun, Kecamatan Mandalajati, Kota Bandung*.
-5. **Galeri Pre-Wedding & Lightbox**
-   - Tata letak editorial responsif dengan *modal lightbox* penuh (navigasi panah & keyboard).
-6. **RSVP & Kolom Ucapan Doa**
-   - Formulir konfirmasi kehadiran (*Hadir / Ragu / Tidak Hadir*), jumlah tamu, dan ucapan doa yang tersimpan otomatis di `localStorage`.
-7. **Amplop Digital (Bank BCA)**
-   - Kartu virtual elegan untuk **BANK BCA — 2833149636 — a.n. ERLAN PURNAMA PUTRA** dengan tombol salin nomor rekening sekali klik dan alamat pengiriman kado.
-8. **Pembuat Link Tamu**
-   - Tombol di bagian footer untuk membuat tautan undangan personal & pesan siap kirim ke WhatsApp.
+Seluruh kode dipisah berdasarkan tanggung jawab (*Single Responsibility*) dengan setiap file ringkas di bawah 500 baris:
+
+```text
+├── index.html                        # Shell HTML & mount point MVC
+├── styles.css                        # Styling kustom, pola Kawung, animasi scroll
+├── 404.html                          # Fallback redirect /to=NamaTamu untuk GitHub Pages
+└── src/
+    ├── main.js                       # Entry point aplikasi
+    ├── config/
+    │   └── weddingData.js            # Data terpusat (mempelai, jadwal, galeri, rekening, ucapan awal)
+    ├── models/
+    │   ├── AudioModel.js             # State & kontrol audio latar Angklung Sunda
+    │   ├── CountdownModel.js         # Kalkulasi hitung mundur & timer observer
+    │   ├── GalleryModel.js           # State galeri & navigasi lightbox
+    │   ├── GuestModel.js             # Parser nama tamu URL (?to=, #to=, /to=) & pembuat link WA
+    │   └── WishModel.js              # State RSVP, validasi, statistik & persistensi localStorage
+    ├── views/
+    │   ├── BaseView.js               # Kelas dasar View (mount, query DOM, sanitasi HTML)
+    │   ├── ChromeView.js             # Floating music toggle, bottom nav, toast & kelopak melati
+    │   ├── CoverView.js              # Tirai cover pembuka & emblem Siger Sunda
+    │   ├── EventView.js              # Hitung mundur, jadwal Akad/Resepsi & Google Maps
+    │   ├── GalleryView.js            # Galeri Pre-Wedding & modal lightbox
+    │   ├── GiftFooterView.js         # Amplop Digital BCA, alamat kado, footer & modal share
+    │   ├── HeroCoupleView.js         # Hero section & profil kedua mempelai
+    │   └── RsvpView.js               # Form RSVP, statistik kehadiran & daftar ucapan
+    ├── controllers/
+    │   ├── AppController.js          # Orkestrator utama aplikasi
+    │   ├── CountdownController.js    # Menghubungkan CountdownModel ↔ EventView
+    │   ├── CoverAudioController.js   # Menghubungkan Cover, Audio, Guest & ScrollService
+    │   ├── GalleryController.js      # Menghubungkan GalleryModel ↔ GalleryView & keyboard
+    │   ├── RsvpController.js         # Menghubungkan WishModel ↔ RsvpView & Toast
+    │   └── ShareController.js        # Menghubungkan tombol salin & modal pembuat link tamu
+    └── utils/
+        ├── ClipboardService.js       # Layanan salin clipboard + fallback
+        └── ScrollService.js          # Scroll reveal (IntersectionObserver), progress bar & active nav
+```
+
+## Cara Menjalankan Secara Lokal
+
+Karena proyek ini menggunakan **ES Modules (`type="module"`)**, jalankan melalui server HTTP lokal (bukan membuka file langsung lewat `file://`):
+
+```powershell
+# Menggunakan PHP
+php -S localhost:8000
+
+# Atau menggunakan Node.js
+npx serve .
+```
+
+Lalu buka `http://localhost:8000` atau `http://localhost:8000/?to=Bapak+Ahmad+%26+Keluarga`.
 
 ## Cara Kustomisasi Cepat
 
-- **Ganti Foto Asli Mempelai & Pre-Wedding:** Ganti file di folder `assets/images/` atau perbarui atribut `src` pada `index.html`.
-- **Ganti Musik Latar:** Ganti `assets/audio/kacapi-suling.wav` dengan file MP3/WAV pilihan Anda (lalu sesuaikan tag `<audio>` di `index.html`).
-- **Nama Orang Tua & Instagram:** Cari teks `Bapak & Ibu Mempelai` dan `@erlan.pernama` / `@devi.niera` di `index.html` untuk mengisi nama asli orang tua dan akun media sosial.
+- **Ubah Data Mempelai, Jadwal, Galeri, Rekening, atau Ucapan Awal:** Edit langsung satu file di `src/config/weddingData.js`.
+- **Ganti Foto & Musik:** Perbarui file di folder `assets/images/` dan `assets/audio/angklung-sunda.wav`.
 
 ## Deploy ke GitHub Pages (`FahmiFellany/Erlan-Devi`)
 
-1. Push seluruh isi folder ini ke repositori `https://github.com/FahmiFellany/Erlan-Devi.git` (branch `main`).
-2. Masuk ke **Settings → Pages → Build and deployment → Source: Deploy from a branch (`main` / `root`)**.
-3. Setelah aktif, bagikan tautan ke tamu dengan format:
+1. Push perubahan ke branch `main` di `https://github.com/FahmiFellany/Erlan-Devi.git`.
+2. Pastikan **Settings → Pages → Source: Deploy from a branch (`main` / `root`)** aktif.
+3. Bagikan tautan personal tamu:
    `https://fahmifellany.github.io/Erlan-Devi/?to=Nama%20Tamu`
