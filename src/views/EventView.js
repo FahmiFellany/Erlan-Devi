@@ -68,6 +68,13 @@ export class EventView extends BaseView {
 
   #renderEtiquetteSection(items = []) {
     if (!items.length) return '';
+    const gridClass =
+      items.length === 1
+        ? 'max-w-md mx-auto'
+        : items.length === 2
+        ? 'grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto'
+        : 'grid grid-cols-1 md:grid-cols-3 gap-4';
+
     const cards = items
       .map(
         (item) => `
@@ -83,10 +90,7 @@ export class EventView extends BaseView {
 
     return `
       <div class="mt-8" data-reveal="fade-up" data-delay="200">
-        <p class="text-center text-[11px] uppercase tracking-[0.26em] text-goldSunda-600 font-semibold mb-4">
-          Informasi &amp; Adab Kehadiran
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">${cards}</div>
+        <div class="${gridClass}">${cards}</div>
       </div>`;
   }
 

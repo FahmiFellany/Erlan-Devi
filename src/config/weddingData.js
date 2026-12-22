@@ -10,7 +10,7 @@ export const WEDDING_DATA = {
     dateTimeLabel: 'Minggu, 10 Januari 2027 • Pukul 08.00 WIB',
     city: 'Kota Bandung',
     calendarUrl:
-      'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Erlan+%26+Devi&dates=20270110T010000Z/20270110T080000Z&details=Akad+Nikah+%26+Resepsi+Pernikahan+Adat+Sunda+Erlan+Purnama+Putra+%26+Devi+Niera+Mulyani.&location=Jalan+Sindanglaya+RT+02+RW+10+No+21,+Kelurahan+Pasir+Impun,+Kecamatan+Mandalajati,+Kota+Bandung',
+      'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Erlan+%26+Devi&dates=20270110T010000Z/20270110T080000Z&details=Akad+Nikah+%26+Resepsi+Pernikahan+Adat+Sunda+Erlan+Pernama+Putra+%26+Devi+Niera+Mulyani.&location=Jalan+Sindanglaya+RT+02+RW+10+No+21,+Kelurahan+Pasir+Impun,+Kecamatan+Mandalajati,+Kota+Bandung',
     schedules: [
       {
         type: 'akad',
@@ -48,18 +48,6 @@ export const WEDDING_DATA = {
     },
     etiquette: [
       {
-        icon: 'dress',
-        title: 'Dress Code',
-        description:
-          'Busana Batik, Kebaya, atau pakaian sopan bernuansa Earth-Tone / Hijau Zamrud / Krem.',
-      },
-      {
-        icon: 'time',
-        title: 'Kekhidmatan Akad',
-        description:
-          'Mohon hadir tepat waktu dan menjaga kekhidmatan selama prosesi ijab qabul berlangsung.',
-      },
-      {
         icon: 'heart',
         title: 'Doa Restu',
         description:
@@ -72,12 +60,12 @@ export const WEDDING_DATA = {
     shortNames: 'Erlan & Devi',
     groom: {
       role: 'Mempelai Pria',
-      fullName: 'Erlan Purnama Putra',
+      fullName: 'Erlan Pernama Putra',
       parentsIntro: 'Putra tercinta dari Keluarga Besar',
       parentsName: 'Bapak & Ibu Mempelai Pria',
       city: 'Kota Bandung, Jawa Barat',
       photo: 'assets/images/pria.jpg?v=4',
-      photoAlt: 'Erlan Purnama Putra — Mempelai Pria',
+      photoAlt: 'Erlan Pernama Putra — Mempelai Pria',
       photoClass:
         'w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105',
     },
@@ -177,7 +165,7 @@ export const WEDDING_DATA = {
         subtitle: 'Transfer Rekening',
         accountDisplay: '2833 1496 36',
         accountRaw: '2833149636',
-        accountHolder: 'ERLAN PURNAMA PUTRA',
+        accountHolder: 'ERLAN PERNAMA PUTRA',
         copyLabel: 'Nomor rekening BCA (2833149636) berhasil disalin!',
       },
       // Untuk menambah rekening kedua / e-wallet mempelai wanita, hapus komentar di bawah:

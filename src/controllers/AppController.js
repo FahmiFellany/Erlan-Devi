@@ -1,4 +1,4 @@
-import { WEDDING_DATA } from '../config/weddingData.js?v=10';
+import { WEDDING_DATA } from '../config/weddingData.js?v=12';
 import { GuestModel } from '../models/GuestModel.js?v=10';
 import { CountdownModel } from '../models/CountdownModel.js?v=10';
 import { WishModel } from '../models/WishModel.js?v=10';
@@ -7,7 +7,7 @@ import { AudioModel } from '../models/AudioModel.js?v=10';
 import { CoverView } from '../views/CoverView.js?v=10';
 import { HeroCoupleView } from '../views/HeroCoupleView.js?v=10';
 import { StoryView } from '../views/StoryView.js?v=10';
-import { EventView } from '../views/EventView.js?v=10';
+import { EventView } from '../views/EventView.js?v=12';
 import { GalleryView } from '../views/GalleryView.js?v=10';
 import { RsvpView } from '../views/RsvpView.js?v=10';
 import { GiftFooterView } from '../views/GiftFooterView.js?v=10';

@@ -1,6 +1,6 @@
 # Undangan Pernikahan Digital Adat Sunda — Erlan & Devi
 
-Website undangan pernikahan digital bertema **Adat Sunda (Tatar Pasundan)** untuk **Erlan Purnama Putra & Devi Niera Mulyani** (Minggu, 10 Januari 2027), dibangun dengan arsitektur **OOP MVC (ES6 Modules)** menggunakan **HTML5, Tailwind CSS, dan JavaScript murni** tanpa *build step*.
+Website undangan pernikahan digital bertema **Adat Sunda (Tatar Pasundan)** untuk **Erlan Pernama Putra & Devi Niera Mulyani** (Minggu, 10 Januari 2027), dibangun dengan arsitektur **OOP MVC (ES6 Modules)** menggunakan **HTML5, Tailwind CSS, dan JavaScript murni** tanpa *build step*.
 
 ## Arsitektur OOP MVC
 
