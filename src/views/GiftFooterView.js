@@ -139,7 +139,7 @@ export class GiftFooterView extends BaseView {
           ${this.#renderCoHosts(coHosts)}
 
           <div class="mt-10 pt-7 border-t border-goldSunda-400/30">
-            <p class="text-[11px] text-[#7a857e]">&copy; 2027 The Wedding of ${this.escapeHtml(couple.shortNames)} • Adat Sunda, Bandung</p>
+            <p class="text-[11px] text-[#7a857e]">&copy; 2027 The Wedding of ${this.escapeHtml(couple.shortNames)} • Bandung</p>
           </div>
         </div>
       </footer>
