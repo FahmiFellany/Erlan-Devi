@@ -15,7 +15,7 @@ Seluruh kode dipisah berdasarkan tanggung jawab (*Single Responsibility*) dengan
     ├── config/
     │   └── weddingData.js            # Data terpusat (mempelai, jadwal, galeri, rekening, ucapan awal)
     ├── models/
-    │   ├── AudioModel.js             # State & kontrol audio latar Angklung Sunda
+    │   ├── AudioModel.js             # State & kontrol audio latar Gamelan Sunda
     │   ├── CountdownModel.js         # Kalkulasi hitung mundur & timer observer
     │   ├── GalleryModel.js           # State galeri & navigasi lightbox
     │   ├── GuestModel.js             # Parser nama tamu URL (?to=, #to=, /to=) & pembuat link WA
@@ -58,7 +58,7 @@ Lalu buka `http://localhost:8000` atau `http://localhost:8000/?to=Bapak+Ahmad+%2
 ## Cara Kustomisasi Cepat
 
 - **Ubah Data Mempelai, Jadwal, Galeri, Rekening, atau Ucapan Awal:** Edit langsung satu file di `src/config/weddingData.js`.
-- **Ganti Foto & Musik:** Perbarui file di folder `assets/images/` dan `assets/audio/angklung-sunda.wav`.
+- **Ganti Foto & Musik:** Perbarui file di folder `assets/images/` dan `assets/audio/sundanese-gamelan.mp3`.
 
 ## Deploy ke GitHub Pages (`FahmiFellany/Erlan-Devi`)
 

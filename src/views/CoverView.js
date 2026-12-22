@@ -102,7 +102,7 @@ export class CoverView extends BaseView {
               <circle cx="6" cy="18" r="3"/>
               <circle cx="18" cy="16" r="3"/>
             </svg>
-            <span>Klik untuk membuka &amp; memutar alunan Angklung Sunda</span>
+            <span>Klik untuk membuka &amp; memutar alunan Gamelan Sunda</span>
           </p>
         </div>
       </section>

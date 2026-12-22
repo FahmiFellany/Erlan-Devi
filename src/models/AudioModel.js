@@ -1,6 +1,6 @@
 /**
  * AudioModel
- * Mengelola pemutaran musik latar Angklung Sunda dan state play/pause.
+ * Mengelola pemutaran musik latar Gamelan Sunda dan state play/pause.
  */
 export class AudioModel {
   constructor(audioElement, defaultVolume = 0.55) {
