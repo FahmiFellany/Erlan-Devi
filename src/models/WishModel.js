@@ -1,20 +1,46 @@
+import { ContentFilterService } from '../utils/ContentFilterService.js?v=5';
+
 /**
  * WishModel
  * Mengelola state RSVP & daftar ucapan doa tamu dengan persistensi LocalStorage
- * serta perlindungan anti-spam (honeypot, cooldown 60 detik, batas karakter, anti-duplikat).
+ * serta perlindungan anti-spam (honeypot, filter kata/URL, cooldown 60 detik, batas karakter, anti-duplikat).
  */
 export class WishModel {
   static MAX_NAME_LENGTH = 50;
   static MAX_MESSAGE_LENGTH = 300;
   static COOLDOWN_MS = 60_000;
 
-  constructor(storageKey, defaultWishes = []) {
+  constructor(
+    storageKey,
+    defaultWishes = [],
+    contentFilter = new ContentFilterService()
+  ) {
     this.storageKey = storageKey;
     this.lastSubmitKey = `${storageKey}_last_submit`;
     this.lastMessageKey = `${storageKey}_last_message`;
     this.defaultWishes = defaultWishes;
+    this.contentFilter = contentFilter;
     this.listeners = new Set();
+    this.#cleanupLegacyStorage();
     this.wishes = this.#load();
+  }
+
+  #cleanupLegacyStorage() {
+    try {
+      const legacyKeys = [
+        'erlan_devi_wishes_v1',
+        'erlan_devi_wishes_v2',
+        'erlan_devi_wishes_v2_last_submit',
+        'erlan_devi_wishes_v2_last_message',
+      ];
+      legacyKeys.forEach((key) => {
+        if (key !== this.storageKey) {
+          localStorage.removeItem(key);
+        }
+      });
+    } catch {
+      // Abaikan jika localStorage tidak tersedia
+    }
   }
 
   #load() {
@@ -123,7 +149,16 @@ export class WishModel {
       };
     }
 
-    // 3. Anti-Duplikat terhadap ucapan yang baru saja dikirim
+    // 3. Penyaringan Konten (Blokir Link/URL Spam & Kata Kasar)
+    const contentCheck = this.contentFilter.validate({
+      name: cleanName,
+      message: cleanMessage,
+    });
+    if (!contentCheck.ok) {
+      return { ok: false, error: contentCheck.error };
+    }
+
+    // 4. Anti-Duplikat terhadap ucapan yang baru saja dikirim
     const normalizedIncoming = this.#normalizeText(cleanMessage);
     const recentStored = this.#normalizeText(this.#getLastMessage());
     const latestWish = this.#normalizeText(this.wishes[0]?.message);
