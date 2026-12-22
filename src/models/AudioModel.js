@@ -1,15 +1,18 @@
 /**
  * AudioModel
- * Mengelola pemutaran musik latar Gamelan Sunda dan state play/pause.
+ * Mengelola pemutaran musik latar Gamelan Sunda, state play/pause,
+ * serta auto-pause otomatis ketika pengguna berpindah tab atau aplikasi.
  */
 export class AudioModel {
   constructor(audioElement, defaultVolume = 0.55) {
     this.audio = audioElement;
     this.defaultVolume = defaultVolume;
     this.isPlaying = false;
+    this.wasPlayingBeforeHide = false;
     this.listeners = new Set();
 
     this.#resetPlaybackDefaults();
+    this.#bindVisibilityEvents();
   }
 
   #resetPlaybackDefaults() {
@@ -18,6 +21,28 @@ export class AudioModel {
     this.audio.playbackRate = 1.0;
     if ('preservesPitch' in this.audio) {
       this.audio.preservesPitch = true;
+    }
+  }
+
+  #bindVisibilityEvents() {
+    if (typeof document === 'undefined') return;
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (this.isPlaying) {
+          this.wasPlayingBeforeHide = true;
+          this.pause();
+        }
+      } else if (this.wasPlayingBeforeHide) {
+        this.wasPlayingBeforeHide = false;
+        this.play();
+      }
+    });
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('pagehide', () => {
+        if (this.isPlaying) this.pause();
+      });
     }
   }
 

@@ -56,6 +56,40 @@ export class EventView extends BaseView {
       </div>`;
   }
 
+  #renderEtiquetteIcon(icon) {
+    if (icon === 'dress') {
+      return `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l3 4-1.5 2 3.5 12H7l3.5-12L9 7l3-4z"/></svg>`;
+    }
+    if (icon === 'time') {
+      return `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+    }
+    return `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.2 1 4 2.4C12.8 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>`;
+  }
+
+  #renderEtiquetteSection(items = []) {
+    if (!items.length) return '';
+    const cards = items
+      .map(
+        (item) => `
+          <div class="rounded-2xl bg-ivory-50 border border-goldSunda-500/30 p-5 text-center shadow-sm">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-emeraldRoyal-900 text-goldSunda-300 flex items-center justify-center mb-3">
+              ${this.#renderEtiquetteIcon(item.icon)}
+            </div>
+            <h4 class="font-serif-editorial text-xl font-semibold text-emeraldRoyal-900">${this.escapeHtml(item.title)}</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#55615a] leading-relaxed">${this.escapeHtml(item.description)}</p>
+          </div>`
+      )
+      .join('');
+
+    return `
+      <div class="mt-8" data-reveal="fade-up" data-delay="200">
+        <p class="text-center text-[11px] uppercase tracking-[0.26em] text-goldSunda-600 font-semibold mb-4">
+          Informasi &amp; Adab Kehadiran
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">${cards}</div>
+      </div>`;
+  }
+
   render(event) {
     const schedulesHtml = event.schedules
       .map((item) => this.#renderScheduleCard(item))
@@ -168,6 +202,8 @@ export class EventView extends BaseView {
               </div>
             </div>
           </div>
+
+          ${this.#renderEtiquetteSection(event.etiquette)}
         </div>
       </section>
     `);

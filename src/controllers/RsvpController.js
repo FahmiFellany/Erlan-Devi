@@ -21,6 +21,8 @@ export class RsvpController {
     this.rsvpView.bindEvents({
       onSubmit: (payload) => this.#handleSubmit(payload),
     });
+
+    this.wishModel.syncFromServer();
   }
 
   #handleSubmit(payload) {

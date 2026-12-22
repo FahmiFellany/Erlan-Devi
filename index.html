@@ -6,12 +6,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Wedding of Erlan &amp; Devi — Adat Sunda</title>
   <meta name="description"
-    content="Undangan Pernikahan Digital Adat Sunda Erlan Pernama Putra &amp; Devi Niera Mulyani — Minggu, 10 Januari 2027, Kota Bandung." />
+    content="Undangan Pernikahan Digital Adat Sunda Erlan Purnama Putra &amp; Devi Niera Mulyani — Minggu, 10 Januari 2027, Kota Bandung." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fahmifellany.github.io/Erlan-Devi/" />
   <meta property="og:title" content="The Wedding of Erlan &amp; Devi" />
   <meta property="og:description"
     content="Sampurasun. Kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami pada Minggu, 10 Januari 2027 di Bandung." />
-  <meta property="og:image" content="assets/images/prewed-1.jpg" />
+  <meta property="og:image" content="https://fahmifellany.github.io/Erlan-Devi/assets/images/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="theme-color" content="#0c261d" />
+
+  <!-- Favicon Monogram Emas E&D -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c261d'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='none' stroke='%23d4af5f' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='24' font-weight='bold' fill='%23f4e3b8'%3EE%26amp;D%3C/text%3E%3C/svg%3E" />
+
+  <!-- Critical Anti-FOUC Base Paint -->
+  <style>
+    body.cover-locked {
+      background-color: #0c261d;
+      margin: 0;
+    }
+  </style>
 
   <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -53,10 +69,11 @@
     };
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 
-<body class="cover-locked bg-kawung-light text-[#1d2621] selection:bg-goldSunda-300/40 selection:text-emeraldRoyal-900">
+<body
+  class="cover-locked bg-kawung-light text-[#1d2621] selection:bg-goldSunda-300/40 selection:text-emeraldRoyal-900">
 
   <!-- Top Scroll Progress Bar -->
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -65,7 +82,7 @@
   <div id="petals-container" aria-hidden="true"></div>
 
   <!-- Background Audio: Sundanese Gamelan -->
-  <audio id="bg-music" loop preload="auto">
+  <audio id="bg-music" loop preload="metadata">
     <source src="assets/audio/sundanese-gamelan.mp3?v=2" type="audio/mpeg" />
   </audio>
 
@@ -74,6 +91,7 @@
 
   <main id="main-content" class="relative pb-28">
     <div id="hero-couple-root"></div>
+    <div id="story-root"></div>
     <div id="event-root"></div>
     <div id="gallery-root"></div>
     <div id="rsvp-root"></div>
@@ -83,7 +101,7 @@
   <div id="chrome-root"></div>
 
   <!-- OOP MVC ES Module Entry Point -->
-  <script type="module" src="src/main.js?v=9"></script>
+  <script type="module" src="src/main.js?v=10"></script>
 </body>
 
 </html>

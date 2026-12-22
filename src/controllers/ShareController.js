@@ -14,6 +14,7 @@ export class ShareController {
     this.giftFooterView.render({
       gift: this.weddingData.gift,
       couple: this.weddingData.couple,
+      coHosts: this.weddingData.coHosts,
     });
 
     this.#bindGlobalCopyButtons();

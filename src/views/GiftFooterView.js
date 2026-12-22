@@ -2,10 +2,84 @@ import { BaseView } from './BaseView.js';
 
 /**
  * GiftFooterView
- * Merender seksi Amplop Digital (#hadiah), Footer penutup, dan modal Pembuat Link Tamu (#share-modal).
+ * Merender seksi Amplop Digital (#hadiah), daftar Turut Mengundang, dan Footer penutup.
  */
 export class GiftFooterView extends BaseView {
-  render({ gift, couple }) {
+  #renderBankCard(acc, idx) {
+    const gradId = `chipGrad-${idx}`;
+    return `
+      <div class="bca-luxury-card relative rounded-3xl p-6 sm:p-7 border border-goldSunda-300/40 flex flex-col justify-between min-h-[235px] overflow-hidden" data-reveal="zoom-in">
+        <div class="flex items-start justify-between">
+          <svg class="w-11 h-8 text-goldSunda-300/90" viewBox="0 0 48 34" fill="none">
+            <rect x="1" y="1" width="46" height="32" rx="6" fill="url(#${gradId})" stroke="#f4e3b8" stroke-width="1.2"/>
+            <path d="M16 1V33M32 1V33M1 12H16M32 12H47M1 22H16M32 22H47" stroke="#0c261d" stroke-opacity="0.45" stroke-width="1"/>
+            <defs>
+              <linearGradient id="${gradId}" x1="0" y1="0" x2="48" y2="34">
+                <stop stop-color="#f5e3b3"/>
+                <stop offset="0.5" stop-color="#c99e48"/>
+                <stop offset="1" stop-color="#9e7426"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div class="text-right">
+            <span class="inline-block px-3 py-1 rounded-lg bg-white/12 border border-goldSunda-300/35 text-goldSunda-200 font-bold tracking-[0.18em] text-sm">
+              ${this.escapeHtml(acc.bankName)}
+            </span>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-ivory-200/60 mt-1">
+              ${this.escapeHtml(acc.subtitle || 'Transfer Rekening')}
+            </p>
+          </div>
+        </div>
+
+        <div class="my-6">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-ivory-200/60 mb-1">Nomor Rekening</p>
+          <p class="font-mono text-2xl sm:text-[26px] font-semibold tracking-[0.14em] text-goldSunda-200">
+            ${this.escapeHtml(acc.accountDisplay)}
+          </p>
+          <p class="mt-2.5 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-ivory-100/95">
+            ${this.escapeHtml(acc.accountHolder)}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          data-copy-text="${this.escapeHtml(acc.accountRaw)}"
+          data-copy-label="${this.escapeHtml(acc.copyLabel)}"
+          class="copy-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-goldSunda-500 to-goldSunda-300 text-emeraldRoyal-950 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer shadow-lg"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+          <span>Salin Nomor Rekening</span>
+        </button>
+      </div>`;
+  }
+
+  #renderCoHosts(coHosts = []) {
+    if (!coHosts.length) return '';
+    const listHtml = coHosts
+      .map(
+        (name) =>
+          `<li class="text-xs sm:text-sm text-[#4f5b54]">${this.escapeHtml(name)}</li>`
+      )
+      .join('');
+
+    return `
+      <div class="mt-10 rounded-2xl bg-ivory-50/90 border border-goldSunda-400/30 px-6 py-5 shadow-sm">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-goldSunda-600 font-semibold mb-2.5">
+          Turut Mengundang
+        </p>
+        <ul class="space-y-1.5">${listHtml}</ul>
+      </div>`;
+  }
+
+  render({ gift, couple, coHosts = [] }) {
+    const accounts = Array.isArray(gift.accounts) ? gift.accounts : [];
+    const accountsHtml = accounts
+      .map((acc, idx) => this.#renderBankCard(acc, idx))
+      .join('');
+
     this.setHtml(`
       <section id="hadiah" class="relative py-20 sm:py-24 px-5 bg-kawung-emerald text-ivory-100 overflow-hidden">
         <div class="max-w-3xl mx-auto relative z-10">
@@ -18,50 +92,7 @@ export class GiftFooterView extends BaseView {
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            <div class="bca-luxury-card relative rounded-3xl p-6 sm:p-7 border border-goldSunda-300/40 flex flex-col justify-between min-h-[235px] overflow-hidden" data-reveal="zoom-in">
-              <div class="flex items-start justify-between">
-                <svg class="w-11 h-8 text-goldSunda-300/90" viewBox="0 0 48 34" fill="none">
-                  <rect x="1" y="1" width="46" height="32" rx="6" fill="url(#chipGrad)" stroke="#f4e3b8" stroke-width="1.2"/>
-                  <path d="M16 1V33M32 1V33M1 12H16M32 12H47M1 22H16M32 22H47" stroke="#0c261d" stroke-opacity="0.45" stroke-width="1"/>
-                  <defs>
-                    <linearGradient id="chipGrad" x1="0" y1="0" x2="48" y2="34">
-                      <stop stop-color="#f5e3b3"/>
-                      <stop offset="0.5" stop-color="#c99e48"/>
-                      <stop offset="1" stop-color="#9e7426"/>
-                    </linearGradient>
-                  </defs>
-                </svg>
-
-                <div class="text-right">
-                  <span class="inline-block px-3 py-1 rounded-lg bg-white/12 border border-goldSunda-300/35 text-goldSunda-200 font-bold tracking-[0.18em] text-sm">
-                    ${this.escapeHtml(gift.bankName)}
-                  </span>
-                  <p class="text-[10px] uppercase tracking-[0.2em] text-ivory-200/60 mt-1">Transfer Rekening</p>
-                </div>
-              </div>
-
-              <div class="my-6">
-                <p class="text-[10px] uppercase tracking-[0.22em] text-ivory-200/60 mb-1">Nomor Rekening</p>
-                <p class="font-mono text-2xl sm:text-[26px] font-semibold tracking-[0.14em] text-goldSunda-200">
-                  ${this.escapeHtml(gift.accountDisplay)}
-                </p>
-                <p class="mt-2.5 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-ivory-100/95">
-                  ${this.escapeHtml(gift.accountHolder)}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                data-copy-text="${this.escapeHtml(gift.accountRaw)}"
-                data-copy-label="${this.escapeHtml(gift.copyLabel)}"
-                class="copy-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-goldSunda-500 to-goldSunda-300 text-emeraldRoyal-950 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer shadow-lg"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                </svg>
-                <span>Salin Nomor Rekening</span>
-              </button>
-            </div>
+            ${accountsHtml}
 
             <div class="rounded-3xl bg-emeraldRoyal-950/60 backdrop-blur-md border border-goldSunda-400/30 p-6 sm:p-7 flex flex-col justify-between" data-reveal="zoom-in" data-delay="100">
               <div>
@@ -104,6 +135,8 @@ export class GiftFooterView extends BaseView {
           <p class="font-serif-editorial italic text-xl text-emeraldRoyal-900 mt-5">Wassalamu&rsquo;alaikum Warahmatullahi Wabarakatuh</p>
           <p class="mt-6 text-xs uppercase tracking-[0.26em] text-[#6d7871]">Kami yang berbahagia,</p>
           <h2 class="font-script text-5xl sm:text-6xl text-emeraldRoyal-900 mt-2">${this.escapeHtml(couple.shortNames)}</h2>
+
+          ${this.#renderCoHosts(coHosts)}
 
           <div class="mt-10 pt-7 border-t border-goldSunda-400/30">
             <p class="text-[11px] text-[#7a857e]">&copy; 2027 The Wedding of ${this.escapeHtml(couple.shortNames)} • Adat Sunda, Bandung</p>

@@ -13,16 +13,29 @@ export class WishModel {
   constructor(
     storageKey,
     defaultWishes = [],
-    contentFilter = new ContentFilterService()
+    contentFilter = new ContentFilterService(),
+    apiService = null
   ) {
     this.storageKey = storageKey;
     this.lastSubmitKey = `${storageKey}_last_submit`;
     this.lastMessageKey = `${storageKey}_last_message`;
     this.defaultWishes = defaultWishes;
     this.contentFilter = contentFilter;
+    this.apiService = apiService;
     this.listeners = new Set();
     this.#cleanupLegacyStorage();
     this.wishes = this.#load();
+  }
+
+  async syncFromServer() {
+    if (!this.apiService?.isEnabled()) return false;
+    const remoteWishes = await this.apiService.fetchWishes();
+    if (!Array.isArray(remoteWishes)) return false;
+
+    this.wishes = remoteWishes;
+    this.#persist();
+    this.#notify();
+    return true;
   }
 
   #cleanupLegacyStorage() {
@@ -201,6 +214,10 @@ export class WishModel {
     this.#persist();
     this.#persistSubmitMeta(now, cleanMessage);
     this.#notify();
+
+    if (this.apiService?.isEnabled()) {
+      this.apiService.createWish(newWish);
+    }
 
     return { ok: true, wish: newWish };
   }

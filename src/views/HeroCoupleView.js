@@ -30,19 +30,6 @@ export class HeroCoupleView extends BaseView {
           ${this.escapeHtml(person.parentsName)}<br />
           ${this.escapeHtml(person.city)}
         </p>
-        <a
-          href="${this.escapeHtml(person.instagramUrl)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-goldSunda-500/40 bg-ivory-50 text-xs font-medium text-emeraldRoyal-800 hover:bg-emeraldRoyal-900 hover:text-goldSunda-200 transition-colors"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <rect x="2" y="2" width="20" height="20" rx="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-          </svg>
-          <span>${this.escapeHtml(person.instagram)}</span>
-        </a>
       </article>`;
   }
 
