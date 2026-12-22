@@ -28,7 +28,7 @@ export const WEDDING_DATA = {
         tag: 'Ramah Tamah',
         title: 'Resepsi Pernikahan',
         date: 'Minggu, 10 Januari 2027',
-        time: '11.00 – 15.00 WIB',
+        time: '10.00 – Selesai',
         descriptionHtml:
           'Silaturahmi &amp; jamuan bersama keluarga besar serta para tamu undangan tercinta.',
         reveal: 'fade-right',

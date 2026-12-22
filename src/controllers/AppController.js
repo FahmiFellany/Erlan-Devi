@@ -1,4 +1,4 @@
-import { WEDDING_DATA } from '../config/weddingData.js?v=12';
+import { WEDDING_DATA } from '../config/weddingData.js?v=15';
 import { GuestModel } from '../models/GuestModel.js?v=10';
 import { CountdownModel } from '../models/CountdownModel.js?v=10';
 import { WishModel } from '../models/WishModel.js?v=10';
