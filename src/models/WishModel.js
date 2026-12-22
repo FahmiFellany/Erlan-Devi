@@ -15,9 +15,7 @@ export class WishModel {
       const raw = localStorage.getItem(this.storageKey);
       if (!raw) return [...this.defaultWishes];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) && parsed.length > 0
-        ? parsed
-        : [...this.defaultWishes];
+      return Array.isArray(parsed) ? parsed : [...this.defaultWishes];
     } catch {
       return [...this.defaultWishes];
     }

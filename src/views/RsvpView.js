@@ -31,7 +31,7 @@ export class RsvpView extends BaseView {
         <div class="max-w-4xl mx-auto">
           <div class="text-center max-w-xl mx-auto mb-10" data-reveal="fade-up">
             <p class="text-xs uppercase tracking-[0.28em] text-goldSunda-600 font-semibold mb-2">Konfirmasi &amp; Doa Restu</p>
-            <h2 class="font-serif-editorial text-4xl sm:text-5xl font-semibold text-emeraldRoyal-900">RSVP &amp; Ucapan Tamu</h2>
+            <h2 class="font-serif-editorial text-4xl sm:text-5xl font-semibold text-emeraldRoyal-900">Ucapan Tamu</h2>
             <p class="mt-3 text-sm sm:text-base text-[#55615a]">
               Doa restu Bapak/Ibu/Saudara/i merupakan karunia yang sangat berarti bagi kami. Silakan konfirmasi kehadiran dan kirimkan ucapan terbaik Anda.
             </p>
@@ -178,6 +178,17 @@ export class RsvpView extends BaseView {
     if (statTidak) statTidak.textContent = stats.tidak;
     if (statTotal) statTotal.textContent = stats.total;
     if (!listEl) return;
+
+    if (!wishes.length) {
+      listEl.innerHTML = `
+        <div class="rounded-2xl border border-dashed border-goldSunda-400/40 bg-white/70 px-5 py-10 text-center">
+          <p class="font-serif-editorial text-lg text-emeraldRoyal-900 font-medium">Belum ada ucapan doa</p>
+          <p class="text-xs sm:text-sm text-[#6d7871] mt-1">
+            Jadilah yang pertama mengirimkan konfirmasi kehadiran &amp; doa restu untuk Erlan &amp; Devi.
+          </p>
+        </div>`;
+      return;
+    }
 
     listEl.innerHTML = wishes
       .map((wish) => {

@@ -151,44 +151,7 @@ export const WEDDING_DATA = {
     physicalCopyLabel: 'Alamat pengiriman kado berhasil disalin!',
   },
 
-  storageKey: 'erlan_devi_wishes_v1',
+  storageKey: 'erlan_devi_wishes_v2',
 
-  defaultWishes: [
-    {
-      id: 'seed-1',
-      name: 'Kang Dedi & Teh Rina',
-      attendance: 'Hadir',
-      guests: 2,
-      message:
-        'Wilujeng ngawangun rumah tangga kanggo Erlan & Devi! Mugi sing janten kulawarga sakinah, mawaddah, warahmah, salawasna dina ridho Allah SWT.',
-      createdAt: '2026-12-20T09:15:00+07:00',
-    },
-    {
-      id: 'seed-2',
-      name: 'Keluarga Besar H. Suryana',
-      attendance: 'Hadir',
-      guests: 4,
-      message:
-        'Barakallahu lakuma wa baraka alaikuma wa jamaa bainakuma fi khair. InsyaAllah kami sekeluarga hadir di Pasir Impun.',
-      createdAt: '2026-12-21T14:30:00+07:00',
-    },
-    {
-      id: 'seed-3',
-      name: 'Nadia Kartika',
-      attendance: 'Hadir',
-      guests: 1,
-      message:
-        'Selamat menempuh hidup baru Devi & Erlan! Lancar sampai hari H, semoga selalu saling melengkapi dan bahagia dunia akhirat.',
-      createdAt: '2026-12-22T11:05:00+07:00',
-    },
-    {
-      id: 'seed-4',
-      name: 'Fajar Pratama',
-      attendance: 'Tidak Hadir',
-      guests: 0,
-      message:
-        'Mohon maaf belum bisa hadir langsung karena tugas di luar kota, namun doa terbaik selalu menyertai pernikahan kalian berdua.',
-      createdAt: '2026-12-22T18:40:00+07:00',
-    },
-  ],
+  defaultWishes: [],
 };
