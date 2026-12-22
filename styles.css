@@ -107,13 +107,6 @@ body.cover-locked {
   pointer-events: none;
 }
 
-/* Groom portrait zoom crop inside frame so couple-3.jpg focuses cleanly on groom */
-.groom-portrait-img {
-  object-position: 33% 20%;
-  transform: scale(1.48);
-  transform-origin: 33% 24%;
-}
-
 /* ==========================================================================
    Scroll Reveal Animations (Silky Smooth GPU-Accelerated)
    ========================================================================== */

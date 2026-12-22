@@ -51,7 +51,7 @@ export class HeroCoupleView extends BaseView {
       <header id="beranda" class="relative min-h-[92dvh] flex flex-col justify-between items-center text-center px-5 pt-14 pb-16 bg-kawung-emerald text-ivory-100 overflow-hidden">
         <div class="absolute inset-0">
           <img
-            src="assets/images/couple-1.jpg"
+            src="assets/images/couple-1.jpg?v=2"
             alt="Erlan dan Devi dalam balutan busana adat"
             class="w-full h-full object-cover object-center opacity-22"
           />

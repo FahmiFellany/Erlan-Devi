@@ -28,11 +28,30 @@ export class GalleryView extends BaseView {
         </button>`;
     }
 
+    if (item.variant === 'feature') {
+      return `
+        <button
+          type="button"
+          class="gallery-item group relative col-span-2 md:col-span-1 aspect-[16/10] md:aspect-auto rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-goldSunda-500/25 cursor-pointer text-left"
+          data-index="${idx}"
+          data-src="${this.escapeHtml(item.src)}"
+          data-caption="${this.escapeHtml(item.caption)}"
+          data-reveal="${item.reveal}"
+          ${delayAttr}
+        >
+          <img src="${this.escapeHtml(item.src)}" alt="${this.escapeHtml(item.alt)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-emeraldRoyal-950/75 via-transparent to-transparent opacity-75 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute bottom-3 left-3.5 right-3 text-ivory-50">
+            <p class="font-serif-editorial text-base sm:text-lg leading-tight">${this.escapeHtml(item.title)}</p>
+          </div>
+        </button>`;
+    }
+
     if (item.variant === 'banner') {
       return `
         <button
           type="button"
-          class="gallery-item group relative col-span-2 md:col-span-3 aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-goldSunda-500/25 cursor-pointer text-left"
+          class="gallery-item group relative col-span-2 md:col-span-2 aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-goldSunda-500/25 cursor-pointer text-left"
           data-index="${idx}"
           data-src="${this.escapeHtml(item.src)}"
           data-caption="${this.escapeHtml(item.caption)}"

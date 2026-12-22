@@ -24,7 +24,7 @@ export class CoverView extends BaseView {
       >
         <div class="absolute inset-0">
           <img
-            src="assets/images/pengantin-sunda.jpg"
+            src="assets/images/pengantin-sunda.jpg?v=2"
             alt=""
             class="w-full h-full object-cover object-center opacity-25 scale-105"
           />
