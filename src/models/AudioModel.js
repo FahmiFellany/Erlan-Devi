@@ -8,6 +8,17 @@ export class AudioModel {
     this.defaultVolume = defaultVolume;
     this.isPlaying = false;
     this.listeners = new Set();
+
+    this.#resetPlaybackDefaults();
+  }
+
+  #resetPlaybackDefaults() {
+    if (!this.audio) return;
+    this.audio.defaultPlaybackRate = 1.0;
+    this.audio.playbackRate = 1.0;
+    if ('preservesPitch' in this.audio) {
+      this.audio.preservesPitch = true;
+    }
   }
 
   subscribe(listener) {
@@ -23,6 +34,7 @@ export class AudioModel {
 
   async play() {
     if (!this.audio) return false;
+    this.#resetPlaybackDefaults();
     this.audio.volume = this.defaultVolume;
     try {
       await this.audio.play();
