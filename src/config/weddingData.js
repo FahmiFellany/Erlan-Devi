@@ -58,7 +58,7 @@ export const WEDDING_DATA = {
       city: 'Kota Bandung, Jawa Barat',
       instagram: '@erlan.pernama',
       instagramUrl: 'https://instagram.com',
-      photo: 'assets/images/pria.jpg?v=2',
+      photo: 'assets/images/pria.jpg?v=3',
       photoAlt: 'Erlan Pernama Putra — Mempelai Pria',
       photoClass:
         'w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105',
@@ -71,7 +71,7 @@ export const WEDDING_DATA = {
       city: 'Kota Bandung, Jawa Barat',
       instagram: '@devi.niera',
       instagramUrl: 'https://instagram.com',
-      photo: 'assets/images/wanita.jpg?v=2',
+      photo: 'assets/images/wanita.jpg?v=3',
       photoAlt: 'Devi Niera Mulyani — Mempelai Wanita',
       photoClass:
         'w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105',
@@ -80,8 +80,8 @@ export const WEDDING_DATA = {
 
   gallery: [
     {
-      src: 'assets/images/couple-1.jpg?v=2',
-      alt: 'Foto pre-wedding Erlan dan Devi 1',
+      src: 'assets/images/prewed-1.jpg',
+      alt: 'Foto pre-wedding Erlan dan Devi — Huap Lingkung',
       title: 'Momen Penuh Kasih',
       subtitle: 'Ketuk untuk memperbesar',
       caption: 'Momen Penuh Kasih — Kebersamaan dalam balutan busana adat Sunda',
@@ -90,7 +90,7 @@ export const WEDDING_DATA = {
       delay: '',
     },
     {
-      src: 'assets/images/siraman-sunda.jpeg?v=2',
+      src: 'assets/images/prewed-2.jpeg',
       alt: 'Foto pre-wedding Erlan dan Devi di rumah adat Sunda',
       title: 'Harmoni Cinta',
       caption: 'Harmoni Cinta — Kehangatan dalam nuansa adat Tatar Pasundan',
@@ -99,8 +99,8 @@ export const WEDDING_DATA = {
       delay: '100',
     },
     {
-      src: 'assets/images/pengantin-sunda.jpg?v=2',
-      alt: 'Detail Mahkota Siger Sunda dan Kembang Goyang',
+      src: 'assets/images/prewed-3.jpg',
+      alt: 'Detail Mahkota Siger Sunda dan Roncean Melati',
       title: 'Siger Sunda',
       caption: 'Mahkota Siger Sunda — Lambang kebijaksanaan, kehormatan, dan doa',
       variant: 'portrait',
@@ -108,7 +108,7 @@ export const WEDDING_DATA = {
       delay: '100',
     },
     {
-      src: 'assets/images/couple-3.jpg?v=2',
+      src: 'assets/images/prewed-4.jpg',
       alt: 'Foto pre-wedding pasangan Erlan dan Devi',
       title: 'Kesakralan Cinta',
       caption: 'Kesakralan Cinta — Menjaga harmoni dan adat leluhur',
@@ -117,32 +117,13 @@ export const WEDDING_DATA = {
       delay: '200',
     },
     {
-      src: 'assets/images/WhatsApp%20Image%202026-12-23%20at%2000.08.11.jpeg?v=2',
-      alt: 'Foto pre-wedding Erlan dan Devi di hutan pinus',
+      src: 'assets/images/prewed-5.jpeg',
+      alt: 'Foto pre-wedding Erlan dan Devi di hutan pinus Parahyangan',
       title: 'Langkah Bersama',
       caption: 'Langkah Bersama — Potret pre-wedding adat Sunda di alam Parahyangan',
       variant: 'portrait-top',
       reveal: 'zoom-in',
       delay: '300',
-    },
-    {
-      src: 'assets/images/flower-ring.jpg?v=2',
-      alt: 'Cincin pernikahan dan bunga',
-      title: 'Ikatan Janji Suci',
-      caption: 'Ikatan Janji Suci — Cincin simbol ketulusan dan kesetiaan',
-      variant: 'feature',
-      reveal: 'zoom-in',
-      delay: '100',
-    },
-    {
-      src: 'assets/images/bandung-tea.jpg?v=2',
-      alt: 'Pemandangan alam hijau Tatar Pasundan Bandung',
-      eyebrow: 'Tatar Pasundan • Bandung',
-      title: 'Bumi Parahyangan, Saksi Kisah Kami',
-      caption: 'Tatar Pasundan — Keindahan alam Parahyangan tempat kisah kami bersemi',
-      variant: 'banner',
-      reveal: 'fade-up',
-      delay: '200',
     },
   ],
 
