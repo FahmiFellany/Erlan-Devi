@@ -117,10 +117,20 @@ export class CoverView extends BaseView {
   openCurtain() {
     const cover = this.$('#opening-cover');
     if (!cover) return;
+    clearTimeout(this.hideTimer);
     cover.classList.add('is-opened');
     document.body.classList.remove('cover-locked');
-    setTimeout(() => {
+    this.hideTimer = setTimeout(() => {
       cover.setAttribute('aria-hidden', 'true');
     }, 1100);
+  }
+
+  showCurtain() {
+    const cover = this.$('#opening-cover');
+    if (!cover) return;
+    clearTimeout(this.hideTimer);
+    cover.removeAttribute('aria-hidden');
+    cover.classList.remove('is-opened');
+    document.body.classList.add('cover-locked');
   }
 }

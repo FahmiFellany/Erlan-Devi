@@ -15,22 +15,50 @@ export class ChromeView extends BaseView {
   render() {
     this.setHtml(`
       <button
-        id="music-toggle"
+        id="btn-back-cover"
         type="button"
-        aria-label="Putar atau jeda musik latar"
-        class="fixed right-4 bottom-20 sm:right-6 sm:bottom-24 z-40 hidden items-center gap-2.5 pl-2.5 pr-3.5 py-2 rounded-full bg-emeraldRoyal-900/92 text-goldSunda-200 border border-goldSunda-400/50 shadow-2xl backdrop-blur-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        title="Kembali ke Cover Pembuka"
+        aria-label="Kembali ke Cover Pembuka"
+        class="fixed top-4 left-4 sm:top-6 sm:left-6 z-40 hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-emeraldRoyal-900/92 text-goldSunda-200 border border-goldSunda-400/50 shadow-2xl backdrop-blur-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
       >
-        <span id="music-disc" class="w-8 h-8 rounded-full bg-gradient-to-br from-goldSunda-300 to-goldSunda-600 text-emeraldRoyal-950 flex items-center justify-center spin-slow spin-paused shadow-inner">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
-          </svg>
-        </span>
-        <span class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
-          <span class="music-bar w-0.5 h-1.5 bg-goldSunda-300 rounded-full"></span>
-          <span class="music-bar w-0.5 h-3 bg-goldSunda-300 rounded-full" style="animation-delay:0.2s"></span>
-          <span class="music-bar w-0.5 h-2 bg-goldSunda-300 rounded-full" style="animation-delay:0.4s"></span>
-        </span>
+        <svg class="w-4 h-4 text-goldSunda-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span class="text-[11px] font-medium tracking-wide">Cover</span>
       </button>
+
+      <div id="floating-actions" class="fixed right-4 bottom-20 sm:right-6 sm:bottom-24 z-40 hidden flex-col items-end gap-2.5">
+        <button
+          id="btn-refresh-page"
+          type="button"
+          title="Muat ulang halaman"
+          aria-label="Muat ulang halaman"
+          class="w-11 h-11 rounded-full bg-emeraldRoyal-900/92 text-goldSunda-200 border border-goldSunda-400/50 shadow-2xl backdrop-blur-md flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-goldSunda-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </button>
+
+        <button
+          id="music-toggle"
+          type="button"
+          aria-label="Putar atau jeda musik latar"
+          class="flex items-center gap-2.5 pl-2.5 pr-3.5 py-2 rounded-full bg-emeraldRoyal-900/92 text-goldSunda-200 border border-goldSunda-400/50 shadow-2xl backdrop-blur-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        >
+          <span id="music-disc" class="w-8 h-8 rounded-full bg-gradient-to-br from-goldSunda-300 to-goldSunda-600 text-emeraldRoyal-950 flex items-center justify-center spin-slow spin-paused shadow-inner">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+            </svg>
+          </span>
+          <span class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+            <span class="music-bar w-0.5 h-1.5 bg-goldSunda-300 rounded-full"></span>
+            <span class="music-bar w-0.5 h-3 bg-goldSunda-300 rounded-full" style="animation-delay:0.2s"></span>
+            <span class="music-bar w-0.5 h-2 bg-goldSunda-300 rounded-full" style="animation-delay:0.4s"></span>
+          </span>
+        </button>
+      </div>
 
       <nav id="bottom-nav" aria-label="Navigasi Undangan" class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40 hidden w-[calc(100%-1.5rem)] max-w-md rounded-full bg-emeraldRoyal-950/90 backdrop-blur-lg border border-goldSunda-400/35 px-2 py-1.5 shadow-[0_14px_35px_rgba(8,27,20,0.55)]">
         <ul class="grid grid-cols-5 gap-1 text-center">
@@ -90,14 +118,44 @@ export class ChromeView extends BaseView {
     this.$('#music-toggle')?.addEventListener('click', handler);
   }
 
+  bindBackToCover(handler) {
+    this.$('#btn-back-cover')?.addEventListener('click', handler);
+  }
+
+  bindRefreshPage(handler) {
+    this.$('#btn-refresh-page')?.addEventListener('click', handler);
+  }
+
   showFloatingControls() {
-    const musicBtn = this.$('#music-toggle');
+    const backBtn = this.$('#btn-back-cover');
+    const floatingActions = this.$('#floating-actions');
     const bottomNav = this.$('#bottom-nav');
-    if (musicBtn) {
-      musicBtn.classList.remove('hidden');
-      musicBtn.classList.add('flex');
+
+    if (backBtn) {
+      backBtn.classList.remove('hidden');
+      backBtn.classList.add('flex');
+    }
+    if (floatingActions) {
+      floatingActions.classList.remove('hidden');
+      floatingActions.classList.add('flex');
     }
     bottomNav?.classList.remove('hidden');
+  }
+
+  hideFloatingControls() {
+    const backBtn = this.$('#btn-back-cover');
+    const floatingActions = this.$('#floating-actions');
+    const bottomNav = this.$('#bottom-nav');
+
+    if (backBtn) {
+      backBtn.classList.add('hidden');
+      backBtn.classList.remove('flex');
+    }
+    if (floatingActions) {
+      floatingActions.classList.add('hidden');
+      floatingActions.classList.remove('flex');
+    }
+    bottomNav?.classList.add('hidden');
   }
 
   setMusicState(playing) {

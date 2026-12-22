@@ -40,6 +40,18 @@ export class CoverAudioController {
     this.chromeView.bindMusicToggle(() => {
       this.audioModel.toggle();
     });
+
+    this.chromeView.bindBackToCover(() => {
+      this.audioModel.pause();
+      this.chromeView.hideFloatingControls();
+      this.coverView.showCurtain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    this.chromeView.bindRefreshPage(() => {
+      window.scrollTo(0, 0);
+      window.location.reload();
+    });
   }
 
   #scrollToWilujengSumping() {
