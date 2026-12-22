@@ -32,6 +32,9 @@ export class WishModel {
         'erlan_devi_wishes_v2',
         'erlan_devi_wishes_v2_last_submit',
         'erlan_devi_wishes_v2_last_message',
+        'erlan_devi_wishes_v3',
+        'erlan_devi_wishes_v3_last_submit',
+        'erlan_devi_wishes_v3_last_message',
       ];
       legacyKeys.forEach((key) => {
         if (key !== this.storageKey) {

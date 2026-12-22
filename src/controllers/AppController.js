@@ -1,7 +1,7 @@
-import { WEDDING_DATA } from '../config/weddingData.js?v=6';
+import { WEDDING_DATA } from '../config/weddingData.js?v=7';
 import { GuestModel } from '../models/GuestModel.js?v=3';
 import { CountdownModel } from '../models/CountdownModel.js?v=3';
-import { WishModel } from '../models/WishModel.js?v=6';
+import { WishModel } from '../models/WishModel.js?v=7';
 import { GalleryModel } from '../models/GalleryModel.js?v=3';
 import { AudioModel } from '../models/AudioModel.js?v=3';
 import { CoverView } from '../views/CoverView.js?v=3';

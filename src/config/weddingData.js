@@ -141,7 +141,7 @@ export const WEDDING_DATA = {
     physicalCopyLabel: 'Alamat pengiriman kado berhasil disalin!',
   },
 
-  storageKey: 'erlan_devi_wishes_v3',
+  storageKey: 'erlan_devi_wishes_v4',
 
   defaultWishes: [],
 };

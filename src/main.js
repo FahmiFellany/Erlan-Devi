@@ -1,4 +1,4 @@
-import { AppController } from './controllers/AppController.js?v=6';
+import { AppController } from './controllers/AppController.js?v=7';
 
 /**
  * Entry point aplikasi — menjalankan AppController setelah DOM siap.
